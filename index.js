@@ -5,6 +5,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const publicDir = path.join(__dirname, 'public');
 
+app.get(['/privacy', '/privacy/'], (_req, res) => {
+  res.redirect(301, '/privacy-policy');
+});
+
+app.get(['/terms', '/terms/'], (_req, res) => {
+  res.redirect(301, '/terms-of-service');
+});
+
 app.use(express.static(publicDir));
 
 app.get('/', (_req, res) => {
@@ -19,12 +27,8 @@ app.get('/privacy-policy', (_req, res) => {
   res.sendFile(path.join(publicDir, 'privacy-policy.html'));
 });
 
-app.get(['/privacy', '/privacy/'], (_req, res) => {
-  res.sendFile(path.join(publicDir, 'privacy/index.html'));
-});
-
-app.get(['/terms', '/terms/'], (_req, res) => {
-  res.sendFile(path.join(publicDir, 'terms/index.html'));
+app.get(['/thanks', '/thanks/'], (_req, res) => {
+  res.sendFile(path.join(publicDir, 'thanks/index.html'));
 });
 
 app.get(['/partners', '/partners/'], (_req, res) => {
