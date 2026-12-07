@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const { CITIES, thanksPage } = require('./thanks-page');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,6 +12,21 @@ app.get(['/privacy', '/privacy/'], (_req, res) => {
 
 app.get(['/terms', '/terms/'], (_req, res) => {
   res.redirect(301, '/terms-of-service');
+});
+
+app.get(['/thanks', '/thanks/'], (_req, res) => {
+  res.redirect(301, '/thanks/gainesville');
+});
+
+app.get(['/thanks/:city', '/thanks/:city/'], (req, res, next) => {
+  const config = CITIES[req.params.city];
+  if (!config) return next();
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.type('html').send(thanksPage({
+    city: req.params.city,
+    displayNumber: config.displayNumber,
+    e164Number: config.e164,
+  }));
 });
 
 app.use(express.static(publicDir));
@@ -25,10 +41,6 @@ app.get('/terms-of-service', (_req, res) => {
 
 app.get('/privacy-policy', (_req, res) => {
   res.sendFile(path.join(publicDir, 'privacy-policy.html'));
-});
-
-app.get(['/thanks', '/thanks/'], (_req, res) => {
-  res.sendFile(path.join(publicDir, 'thanks/index.html'));
 });
 
 app.get(['/partners', '/partners/'], (_req, res) => {
